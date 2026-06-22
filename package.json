@@ -1,0 +1,77 @@
+{
+  "name": "react-chunk-uploader",
+  "version": "0.1.0",
+  "description": "Resumable, chunked file uploads for React with progress, retry, pause/resume, drag-and-drop, and a backend-agnostic API.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "demo:install": "npm install && npm run build && npm --prefix examples install && npm --prefix playground install",
+    "demo": "concurrently -n server,web -c blue,green --kill-others-on-fail \"npm --prefix examples start\" \"npm --prefix playground run dev\"",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "react",
+    "upload",
+    "file-upload",
+    "chunked",
+    "resumable",
+    "drag-and-drop",
+    "hook",
+    "typescript",
+    "progress",
+    "retry"
+  ],
+  "author": "Pulkit Agrawal <pulkitagrawal105@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/7790p/react-chunk-uploader.git"
+  },
+  "bugs": {
+    "url": "https://github.com/7790p/react-chunk-uploader/issues"
+  },
+  "homepage": "https://github.com/7790p/react-chunk-uploader#readme",
+  "peerDependencies": {
+    "react": ">=17.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.0.0",
+    "@types/react": "^18.3.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "concurrently": "^9.0.0",
+    "happy-dom": "^15.0.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

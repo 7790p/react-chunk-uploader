@@ -1,0 +1,16 @@
+src
+test
+examples
+playground
+.github
+.vscode
+.idea
+node_modules
+coverage
+tsconfig.json
+tsup.config.ts
+vitest.config.ts
+.gitignore
+.npmignore
+*.log
+.env*
